@@ -1,0 +1,22 @@
+# garimpo runs every flake check on each pull request and push to main.
+[nix]
+systems = ["x86_64-linux"]
+extra_outputs = ["packages.{system}.deploy"]
+
+# nix/deploy.nix fails if a check is missing from `needs`.
+[[steps]]
+name = "deploy"
+when.event = ["push"]
+when.branch = ["main"]
+arch = "x86_64-linux"
+needs = [
+  "fmt",
+  "image",
+  "links",
+  "serve",
+  "site",
+  "worlds",
+  "packages.x86_64-linux.deploy",
+]
+secrets = ["DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN", "HOMELAB_REPO_TOKEN"]
+command = ["nix", "run", "--no-update-lock-file", ".#deploy"]
