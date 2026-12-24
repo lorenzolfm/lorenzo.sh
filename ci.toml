@@ -18,5 +18,5 @@ needs = [
   "worlds",
   "packages.x86_64-linux.deploy",
 ]
-secrets = ["DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN", "HOMELAB_REPO_TOKEN"]
+secrets = ["DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN", "HOMELAB_REPO_TOKEN", "HOMELAB_DEPLOY_KEY"]
 command = ["nix", "run", "--no-update-lock-file", ".#deploy"]
