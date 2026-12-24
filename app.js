@@ -1135,13 +1135,19 @@ const toys = {
       const d = Math.min(gone, 0.034) / slices;
       for (let s = 0; s < slices; s++) {
         for (const one of nodes) {
-          const [vx, vy] = [(one.x - one.px) * 0.996, (one.y - one.py) * 0.996];
+          // Heavy things have a top speed, however hard they're yanked.
+          const hurry = Math.hypot(one.x - one.px, one.y - one.py);
+          const slow = Math.min(0.996, (gap * 13 * d) / Math.max(hurry, 1e-6));
+          const [vx, vy] = [(one.x - one.px) * slow, (one.y - one.py) * slow];
           [one.px, one.py] = [one.x, one.y];
           one.x += vx + Math.sin(t * 0.9 + one.id * 0.2) * 26 * d * d;
           one.y += vy + 2300 * d * d;
         }
+        const far = held ? Math.hypot(hand[0] - held.x, hand[1] - held.y) : 0;
+        const lead = Math.min(1, (gap * 30 * d) / Math.max(far, 1e-6));
+        const to = held ? [mix(held.x, hand[0], lead), mix(held.y, hand[1], lead)] : null;
         for (let k = 0; k < 18; k++) {
-          if (held) { held.x = mix(held.x, hand[0], 0.5); held.y = mix(held.y, hand[1], 0.5); }
+          if (held) { held.x = mix(held.x, to[0], 0.5); held.y = mix(held.y, to[1], 0.5); }
           for (let n = 1; n < nodes.length; n++) {
             const [a, b] = [nodes[n - 1], nodes[n]];
             const [dx, dy] = [b.x - a.x, b.y - a.y];
@@ -1169,7 +1175,8 @@ const toys = {
           self.note = `${self.links} ${self.links === 1 ? "link" : "links"} checked`;
           sing("metal", penta[4 + (self.links % 9)], 1);
         }
-        while (nodes.length > 4 && nodes.at(-1).y > view.H + gap * 1.5 && nodes.at(-2).y > view.H + gap * 0.5 && nodes.at(-1) !== held) nodes.pop();
+        const calm = nodes.every((one) => Math.hypot(one.x - one.px, one.y - one.py) < gap * 6 * d);
+        while (calm && nodes.length > 4 && nodes.at(-1).y > view.H + gap * 1.5 && nodes.at(-2).y > view.H + gap * 0.5 && nodes.at(-1) !== held) nodes.pop();
       }
       // Links knock when the chain whips.
       quiet -= gone;
