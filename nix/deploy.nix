@@ -6,6 +6,7 @@
   image,
   jq,
   lib,
+  openssh,
   python3,
   skopeo,
   writeShellApplication,
@@ -32,6 +33,7 @@ writeShellApplication {
     gh
     git
     jq
+    openssh
     python3
     skopeo
   ];
