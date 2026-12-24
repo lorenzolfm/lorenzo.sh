@@ -4,38 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorenzo Maturano</title>
-<meta name="description" content="Lorenzo Maturano is a backend engineer at Bipa and a developer advocate at Vinteum. This site is a radio: turn the dial to find his projects, his jobs, his old band and a weather satellite.">
+<meta name="description" content="Lorenzo Maturano works at BlindPay and is a developer advocate at Vinteum. This site is a radio: turn the dial to find the projects he built on his own, his jobs, his old band and a weather satellite.">
 <meta name="theme-color" content="#f4f5f2">
 <link rel="canonical" href="https://lorenzo.sh">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lorenzo.sh">
 <meta property="og:title" content="Lorenzo Maturano">
-<meta property="og:description" content="Lorenzo Maturano is a backend engineer at Bipa and a developer advocate at Vinteum. This site is a radio: turn the dial to find his projects, his jobs, his old band and a weather satellite.">
+<meta property="og:description" content="Lorenzo Maturano works at BlindPay and is a developer advocate at Vinteum. This site is a radio: turn the dial to find the projects he built on his own, his jobs, his old band and a weather satellite.">
 <meta property="og:image" content="https://lorenzo.sh/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Hello there torn by radio static, above a paper dial with a red needle">
+<meta property="og:image:alt" content="The words Hello there beside a gold pan, a haystack, a moon, a chain, a coin and a chalkboard, above a paper dial with a red needle">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
-<a class="skip" href="#lune">Skip to the first project</a>
+<a class="skip" href="#garimpo">Skip to the first project</a>
 <header class="top">
 <a class="tag" href="#hello">Lorenzo Maturano</a>
 <button class="tag" id="sound" type="button" aria-pressed="false" hidden>Turn the sound on</button>
 </header>
 
 <main>
-<section id="hello" data-kind="hello" data-name="Lorenzo">
+<section id="hello" data-name="Lorenzo" class="hello">
 <div class="say">
 <h1 class="big"><span>Hello</span> <span>there</span></h1>
 <div class="words">
-<p class="lead">I’m Lorenzo :) I ship code that backs a bank, teach people how Bitcoin works, and build a lot of my own stuff.</p>
-<p class="live-only">This page is a radio. Scroll to turn the dial, drag it, or use the arrow keys.</p>
+<p class="lead">I’m Lorenzo :) I work at <a href="#blindpay">BlindPay</a>, teach people how Bitcoin works, and build a lot of my own stuff.</p>
+<p>These six are my own projects: <a href="#garimpo">garimpo</a>, <a href="#palheiro">Palheiro</a>, <a href="#lune">lune</a>, <a href="#elo">elo</a>, <a href="#serialmint">serialmint</a> and <a href="#learn">learn</a>.</p>
+<p class="live-only">This page is a radio. Scroll to turn the dial. You can drag it too<span class="keys">, or use the arrow keys</span>.</p>
 </div>
 </div>
 </section>
@@ -44,44 +45,30 @@
 <canvas aria-hidden="true"></canvas>
 <ul>
 <li><a href="#hello">Lorenzo</a></li>
-<li><a href="#lune">lune</a></li>
 <li><a href="#garimpo">garimpo</a></li>
+<li><a href="#palheiro">Palheiro</a></li>
+<li><a href="#lune">lune</a></li>
 <li><a href="#elo">elo</a></li>
 <li><a href="#serialmint">serialmint</a></li>
-<li><a href="#palheiro">Palheiro</a></li>
-<li class="faint"><a href="#learn">learn</a></li>
-<li class="faint"><a href="#wt">wt</a></li>
-<li class="faint"><a href="#vimj">vimj</a></li>
-<li class="faint"><a href="#storage">storage engines</a></li>
-<li class="faint"><a href="#bitdevs">Floripa BitDevs</a></li>
-<li class="faint"><a href="#btw">btw</a></li>
+<li><a href="#learn">learn</a></li>
+<li><a href="#blindpay">BlindPay</a></li>
 <li><a href="#bipa">Bipa</a></li>
 <li><a href="#vinteum">Vinteum</a></li>
-<li class="faint"><a href="#writer">writer, duh</a></li>
-<li class="faint"><a href="#portfolio">portfolio tracker</a></li>
+<li class="faint"><a href="#bitdevs">Floripa BitDevs</a></li>
 <li class="faint"><a href="#fetchly">Fetchly</a></li>
 <li><a href="#vistas">Vistas</a></li>
 <li><a href="#giants">giants</a></li>
 <li><a href="#potato">potato</a></li>
 <li><a href="#noaa">NOAA-19</a></li>
 </ul>
-<div class="meter" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="reads"></span></div>
+<div class="meter" aria-hidden="true"><span class="pips"></span><span class="reads"></span></div>
 </nav>
 <i class="needle" aria-hidden="true"></i>
 
-<section id="lune" data-kind="world" data-name="lune" class="lune">
+<h2 class="band">My own projects</h2>
+<section id="garimpo" data-name="garimpo" data-band="own" class="garimpo">
 <div class="say">
-<h2 class="big"><span>lune</span></h2>
-<div class="words">
-<p class="lead">I hand it an issue and go to bed. A coding agent does the work in its own git worktree, and lune reviews it, fixes CI and lands the pull request.</p>
-<p>It used to be luneta, a session picker for zellij. It got out of hand. Open source, for macOS and Linux.</p>
-<p class="go"><a href="https://lune.lorenzo.sh">lune.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/lune">The code</a></p>
-</div>
-</div>
-</section>
-
-<section id="garimpo" data-kind="world" data-name="garimpo" class="garimpo">
-<div class="say">
+<p class="mine">My own project</p>
 <h2 class="big"><span>garimpo</span></h2>
 <div class="words">
 <p class="lead">My own CI for Rust and Nix. It tests every push on my machines, then spends the night fuzzing and mutating the code.</p>
@@ -91,30 +78,9 @@
 </div>
 </section>
 
-<section id="elo" data-kind="world" data-name="elo" class="elo">
+<section id="palheiro" data-name="Palheiro" data-band="own" class="palheiro">
 <div class="say">
-<h2 class="big"><span>elo</span></h2>
-<div class="words">
-<p class="lead">A Bitcoin node I’m writing from scratch in Rust. It takes the whole chain from strangers and checks every link.</p>
-<p>Elo is Portuguese for the link of a chain. No wallet, no mining and no incoming peers yet, so don’t uninstall Bitcoin Core.</p>
-<p class="go"><a href="https://elo.lorenzo.sh">elo.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/elo">The code</a></p>
-</div>
-</div>
-</section>
-
-<section id="serialmint" data-kind="world" data-name="serialmint" class="serialmint">
-<div class="say">
-<h2 class="big"><span>serial</span> <span>mint</span></h2>
-<div class="words">
-<p class="lead">A Cashu mint. Pay it over Lightning and it strikes you digital coins. When one comes back it knows the coin is good, but not that it was yours.</p>
-<p>Whoever runs a mint holds the sats, so pick yours carefully. Rust, PostgreSQL, open source, version 0.1.0.</p>
-<p class="go"><a href="https://serialmint.lorenzo.sh">serialmint.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/serialmint">The code</a></p>
-</div>
-</div>
-</section>
-
-<section id="palheiro" data-kind="world" data-name="Palheiro" class="palheiro">
-<div class="say">
+<p class="mine">My own project</p>
 <h2 class="big" lang="pt-BR"><span>Palheiro</span></h2>
 <div class="words">
 <p class="lead" lang="pt-BR">Ache a agulha no palheiro. São 7 perguntas por dia, 25 segundos em cada uma, e vale mais a resposta mais rara.</p>
@@ -124,60 +90,77 @@
 </div>
 </section>
 
-<section id="learn" data-kind="faint" data-name="learn">
+<section id="lune" data-name="lune" data-band="own" class="lune">
 <div class="say">
+<p class="mine">My own project</p>
+<h2 class="big"><span>lune</span></h2>
+<div class="words">
+<p class="lead">I hand it an issue and go to bed. A coding agent does the work in its own git worktree, and lune reviews it, fixes CI and lands the pull request.</p>
+<p>It used to be luneta, a session picker for zellij. It got out of hand. Open source, for macOS and Linux.</p>
+<p class="go"><a href="https://lune.lorenzo.sh">lune.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/lune">The code</a></p>
+</div>
+</div>
+</section>
+
+<section id="elo" data-name="elo" data-band="own" class="elo">
+<div class="say">
+<p class="mine">My own project</p>
+<h2 class="big"><span>elo</span></h2>
+<div class="words">
+<p class="lead">A Bitcoin node I’m writing from scratch in Rust. It takes the whole chain from strangers and checks every link.</p>
+<p>Elo is Portuguese for the link of a chain. No wallet, no mining and no incoming peers yet, so don’t uninstall Bitcoin Core.</p>
+<p class="go"><a href="https://elo.lorenzo.sh">elo.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/elo">The code</a></p>
+</div>
+</div>
+</section>
+
+<section id="serialmint" data-name="serialmint" data-band="own" class="serialmint">
+<div class="say">
+<p class="mine">My own project</p>
+<h2 class="big"><span>serial</span> <span>mint</span></h2>
+<div class="words">
+<p class="lead">A Cashu mint. Pay it over Lightning and it strikes you digital coins. When one comes back it knows the coin is good, but not that it was yours.</p>
+<p>Whoever runs a mint holds the sats, so pick yours carefully. Rust, PostgreSQL, open source, version 0.1.0.</p>
+<p class="go"><a href="https://serialmint.lorenzo.sh">serialmint.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/serialmint">The code</a></p>
+</div>
+</div>
+</section>
+
+<section id="learn" data-name="learn" data-band="own" class="learn">
+<div class="say">
+<p class="mine">My own project</p>
 <h2 class="big"><span>learn</span></h2>
-<div class="words"><p>My open learning notebook: a log of things I have taught myself. <a href="https://learn.lorenzo.sh">learn.lorenzo.sh</a></p></div>
+<div class="words">
+<p class="lead">My open notebook. When I want to understand something, I explain it, and I draw it until it moves.</p>
+<p>Ownership, lifetimes, async and unsafe in Rust, memory, system design. Scroll through a chapter and the drawing goes with you.</p>
+<p class="go"><a href="https://learn.lorenzo.sh">learn.lorenzo.sh</a> <a href="https://github.com/lorenzolfm/learn">The code</a></p>
+</div>
 </div>
 </section>
 
-<section id="wt" data-kind="faint" data-name="wt">
+<h2 class="band">Work and teaching</h2>
+<section id="blindpay" data-name="BlindPay" data-band="work" class="blindpay">
 <div class="say">
-<h2 class="big"><span>wt</span></h2>
-<div class="words"><p>A git worktree manager. A new worktree shows up without the files git ignores, so wt links them in. <a href="https://github.com/lorenzolfm/wt">The code</a></p></div>
+<h2 class="big"><span>BlindPay</span></h2>
+<div class="words">
+<p class="lead">This is where I work now. One API that moves money across borders: stablecoins on one side, local currencies on the other.</p>
+<p class="go"><a href="https://www.blindpay.com/">blindpay.com</a></p>
+</div>
 </div>
 </section>
 
-<section id="vimj" data-kind="faint" data-name="vimj">
-<div class="say">
-<h2 class="big"><span>vimj</span></h2>
-<div class="words"><p>A DJ for the music you keep yourself, in the terminal. It blends one song into the next on the beat. Vim keys, of course. <a href="https://github.com/lorenzolfm/vimj">The code</a></p></div>
-</div>
-</section>
-
-<section id="storage" data-kind="faint" data-name="storage engines">
-<div class="say">
-<h2 class="big"><span>storage</span> <span>engines</span></h2>
-<div class="words"><p>A visualizer for how databases store things, starting with an append-only log. <a href="https://github.com/lorenzolfm/visual-storage-engines">The code</a></p></div>
-</div>
-</section>
-
-<section id="bitdevs" data-kind="faint" data-name="Floripa BitDevs">
-<div class="say">
-<h2 class="big"><span>Floripa</span> <span>BitDevs</span></h2>
-<div class="words"><p>Socratic seminars about Bitcoin, in Florianópolis, for anyone who wants to get into how it’s built. <a href="https://floripabitdevs.org/">floripabitdevs.org</a></p></div>
-</div>
-</section>
-
-<section id="btw" data-kind="faint" data-name="btw">
-<div class="say">
-<h2 class="big"><span>btw</span></h2>
-<div class="words"><p>I use <a href="https://github.com/lorenzolfm/nixos">NixOS</a>, btw. <a href="https://github.com/lorenzolfm/.dotfiles">Neovim</a>, btw. Rust, btw. I self-host stuff, btw.</p></div>
-</div>
-</section>
-
-<section id="bipa" data-kind="ink" data-name="Bipa" class="bipa">
+<section id="bipa" data-name="Bipa" data-band="work" class="bipa">
 <div class="say">
 <h2 class="big"><span>Bipa</span></h2>
 <div class="words">
-<p class="lead">Backend engineer since January 2023. I ship code that backs a bank and secures people’s money.</p>
+<p class="lead">Before BlindPay I was a backend engineer here, from January 2023. I shipped code that backs a bank and secures people’s money.</p>
 <p>Bipa is Brazil’s first Bitcoin bank and one of the first in the world to integrate with the Lightning Network. It’s also Brazil’s best fintech neobank. Look us up, nuff said.</p>
 <p>Rust, PostgreSQL, Kubernetes, Bitcoin, Lightning Network.</p>
 </div>
 </div>
 </section>
 
-<section id="vinteum" data-kind="paper" data-name="Vinteum" class="vinteum">
+<section id="vinteum" data-name="Vinteum" data-band="work" class="vinteum">
 <div class="say">
 <h2 class="big"><span>Vinteum</span></h2>
 <div class="words">
@@ -187,39 +170,35 @@
 </div>
 </section>
 
-<section id="writer" data-kind="faint" data-name="writer, duh">
+<section id="bitdevs" data-name="Floripa BitDevs" data-band="work" class="bitdevs">
 <div class="say">
-<h2 class="big"><span>writer,</span> <span>duh</span></h2>
-<div class="words"><p>Freelance technical writer, November 2021 to December 2023. I wrote a bunch of articles about Bitcoin and the Lightning Network, with simple language, drawings and GIFs.</p></div>
+<h2 class="big"><span>Floripa</span> <span>BitDevs</span></h2>
+<div class="words">
+<p class="lead">Socratic seminars about Bitcoin, in Florianópolis, for anyone who wants to get into how it’s built.</p>
+<p class="go"><a href="https://floripabitdevs.org/">floripabitdevs.org</a></p>
+</div>
 </div>
 </section>
 
-<section id="portfolio" data-kind="faint" data-name="portfolio tracker">
-<div class="say">
-<h2 class="big"><span>portfolio</span> <span>tracker</span></h2>
-<div class="words"><p>Fullstack engineer, January 2022 to January 2023. A web3 thing I built with friends: log in with your crypto wallet and see your DeFi positions, profits and losses. Node.js, Vue, MySQL.</p></div>
-</div>
-</section>
-
-<section id="fetchly" data-kind="faint" data-name="Fetchly">
+<section id="fetchly" data-name="Fetchly" data-band="work" class="fetchly">
 <div class="say">
 <h2 class="big"><span>Fetchly</span></h2>
-<div class="words"><p>Frontend engineer, September to December 2021. My first actual job, mobile apps in React Native. Discovered that I don’t really like frontend development, lol.</p></div>
+<div class="words"><p class="lead">Frontend engineer, September to December 2021. My first actual job, mobile apps in React Native. Discovered that I don’t really like frontend development, lol.</p></div>
 </div>
 </section>
 
-<section id="vistas" data-kind="world" data-name="Vistas" class="vistas">
+<h2 class="band">Everything else</h2>
+<section id="vistas" data-name="Vistas" data-band="rest" class="vistas">
 <div class="say">
 <h2 class="big"><span>Vistas</span></h2>
 <div class="words">
 <p class="lead">Before tech I was the drummer in a hardcore band, from 2017 to 2020. One album, some videoclips and a bunch of shows.</p>
-<p>Drums, cymbals and drumsticks.</p>
-<p class="go"><a href="https://open.spotify.com/album/0f2MXI5upttGxLw6U4ycCt">Listen to the album</a> <a href="https://www.youtube.com/watch?v=fwFskXDLzzw">Watch our coolest videoclip</a></p>
+<p class="go"><a id="song" href="https://www.youtube.com/watch?v=fwFskXDLzzw">Play Garoa Seca</a> <a href="https://open.spotify.com/album/0f2MXI5upttGxLw6U4ycCt">Listen to the album</a></p>
 </div>
 </div>
 </section>
 
-<section id="giants" data-kind="paper" data-name="giants" class="giants">
+<section id="giants" data-name="giants" data-band="rest" class="giants">
 <div class="say">
 <h2 class="big"><span>giants</span></h2>
 <div class="words">
@@ -235,7 +214,7 @@
 </div>
 </section>
 
-<section id="potato" data-kind="world" data-name="potato" class="potato">
+<section id="potato" data-name="potato" data-band="rest" class="potato">
 <div class="say">
 <h2 class="big"><span>potato</span></h2>
 <div class="words">
@@ -244,7 +223,7 @@
 </div>
 </section>
 
-<section id="noaa" data-kind="pass" data-name="NOAA-19" class="noaa">
+<section id="noaa" data-name="NOAA-19" data-band="rest" class="noaa">
 <div class="say">
 <h2 class="big"><span>NOAA-19</span></h2>
 <div class="words">
