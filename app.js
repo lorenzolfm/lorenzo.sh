@@ -921,8 +921,7 @@ const toys = {
       if (won || Math.hypot(x - needle.x, y - needle.y) > Math.max(needle.size * 2.6, 34) || !bare()) return false;
       won = clock;
       const took = Math.max(clock - began, 0.1);
-      self.note = `Achou! ${took.toFixed(1).replace(".", ",")} s`;
-      self.lang = "pt-BR";
+      self.note = `Found it! ${took.toFixed(1)} s`;
       glints = Array.from({ length: 16 }, (_, n) => ({ a: (n / 16) * 6.283, go: rnd(120, 340) }));
       [69, 74, 78, 81, 86].forEach((note, n) => sing("string", note, 1.3, n * 0.08));
       return true;
@@ -940,7 +939,6 @@ const toys = {
       if (again) {
         won = 0;
         self.note = "";
-        self.lang = "";
         hide(view);
         for (const one of straws) if (one.loose) Object.assign(one, { loose: false, back: 0, x: one.hx + rnd(-30, 30), y: rnd(-340, -20), vy: 0, a: rnd(-90, 90) });
       }
@@ -2094,7 +2092,6 @@ const start = () => {
     cued = key;
     cue.classList.toggle("up", Boolean(show));
     if (!show) return;
-    cue.lang = toy?.lang || "en";
     cue.textContent = text;
     view.under = one.under + 14;
     const [x, y] = toy ? toy.spot(view) : [view.W * (one.id === "hello" ? 0.75 : 0.8), one.id === "hello" ? view.D * 0.9 : view.D * 0.14];
